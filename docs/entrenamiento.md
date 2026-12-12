@@ -279,8 +279,12 @@ a 72 h, la frecuencia de dos veces por semana que se recomienda.
 | --- | --- | --- |
 | Inicio | Primera serie Bilbo | 50 % del 1RM de banca |
 | Acumulación | Última serie con 15 reps o más | +2,5 kg / +5 lb |
-| Transición | Última serie con 5–14 reps | +2,5 kg / +5 lb |
-| Ciclo cerrado | Última serie con menos de 5 | Vuelta al 50 % del 1RM actual |
+| Ciclo cerrado | Última serie con menos de 15 | Vuelta al 50 % del 1RM actual |
+
+Algunas versiones del método añaden una fase de transición: por debajo de 15
+se sigue subiendo con series de 5–14 hasta bajar de 5. La app no la usa. La
+fuerza pesada ya la da la ola 5/3/1, y alargar la Bilbo con series de 8–10
+solo añade fatiga antes de la AMRAP.
 
 **Ejecución.** Subida explosiva, bajada controlada, tocar el pecho sin rebotar
 ni pausar. La serie se corta cuando la barra se frena mucho o la técnica se

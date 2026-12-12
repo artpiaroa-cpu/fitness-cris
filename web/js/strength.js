@@ -213,14 +213,16 @@ export function amrapE1rm(kg, reps, rir) {
    abre los dos días de torso, que caen a 72 h (lunes y jueves), que es la
    frecuencia que él recomienda.
 
-   Tres fases, decididas SOLO por la última serie Bilbo registrada:
+   Dos fases, decididas SOLO por la última serie Bilbo registrada:
 
    · Acumulación — se empieza al 50 % del 1RM de banca y se suben 2,5 kg
      (5 lb) cada sesión mientras salgan 15 repeticiones o más.
-   · Transición — por debajo de 15 se sigue subiendo igual; las series
-     pasan a ser de 5-14 repeticiones y el estímulo se acerca a la fuerza.
-   · Ciclo cerrado — por debajo de 5 el ciclo ha terminado: se vuelve a
+   · Ciclo cerrado — por debajo de 15 el ciclo ha terminado: se vuelve a
      empezar al 50 % del 1RM, que para entonces debería haber subido.
+
+   Hay versiones del método con una fase de transición de 5-14 repeticiones
+   antes de cerrar. Aquí no: la fuerza pesada ya la da la ola 5/3/1, y
+   alargar la Bilbo con series de 8-10 solo cansa antes de la AMRAP.
 
    La serie va con el nombre propio de BILBO_EXERCISE y no con el de la banca
    a propósito: así su historial no se mezcla con el de la ola 5/3/1, y "la
@@ -234,15 +236,13 @@ export const BILBO_EXERCISE = 'Press de banca · serie Bilbo';
 
 export const BILBO = {
   startPct: 0.5,
-  accumReps: 15,   // por debajo, transición
-  endReps: 5,      // por debajo, ciclo cerrado
+  minReps: 15,     // por debajo, ciclo cerrado
   inc: { kg: 2.5, lb: 5 },
 };
 
 export const BILBO_PHASE_LABEL = {
   inicio: 'inicio de ciclo',
   acumulacion: 'acumulación',
-  transicion: 'transición',
   reinicio: 'ciclo nuevo',
 };
 
@@ -269,8 +269,8 @@ export function bilboPlan({ e1rmKg, last, units }) {
   const start = () => loadable(U.toDisplay(e1, u) * BILBO.startPct, u);
   let phase;
   let display;
-  if (lastKg > 0 && lastReps >= BILBO.endReps) {
-    phase = lastReps >= BILBO.accumReps ? 'acumulacion' : 'transicion';
+  if (lastKg > 0 && lastReps >= BILBO.minReps) {
+    phase = 'acumulacion';
     display = loadable(U.toDisplay(lastKg, u) + BILBO.inc[u], u);
   } else if (e1 > 0) {
     phase = lastKg > 0 ? 'reinicio' : 'inicio';
@@ -300,7 +300,7 @@ function bilboRow(position) {
     equipment: 'libre',
     role: 'principal',
     sets: 1,
-    rep_low: BILBO.accumReps,
+    rep_low: BILBO.minReps,
     rep_high: 40,
     rir: 1,
     rest_s: 180,
@@ -309,8 +309,7 @@ function bilboRow(position) {
       kind: 'bilbo',
       inicio_pct: BILBO.startPct,
       sube: BILBO.inc,
-      acumulacion_min: BILBO.accumReps,
-      fin_ciclo_bajo: BILBO.endReps,
+      fin_ciclo_bajo: BILBO.minReps,
     }],
   };
 }

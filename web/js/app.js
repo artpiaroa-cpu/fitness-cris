@@ -2690,11 +2690,9 @@ function renderFocus() {
         : '';
       const why = {
         inicio: `Empiezas al 50 % de tu 1RM de banca. Cada sesión subirás ${inc} ${wl}
-          mientras salgan ${S.BILBO.accumReps} repeticiones o más.`,
-        acumulacion: `Salieron ${S.BILBO.accumReps} o más, así que subes ${inc} ${wl}.`,
-        transicion: `Ya estás por debajo de ${S.BILBO.accumReps}: fase de transición. Sigues
-          subiendo ${inc} ${wl} por sesión; el ciclo cierra cuando bajes de ${S.BILBO.endReps}.`,
-        reinicio: `Bajaste de ${S.BILBO.endReps} repeticiones: ciclo cerrado. Vuelves al 50 %
+          mientras salgan ${S.BILBO.minReps} repeticiones o más.`,
+        acumulacion: `Salieron ${S.BILBO.minReps} o más, así que subes ${inc} ${wl}.`,
+        reinicio: `Bajaste de ${S.BILBO.minReps} repeticiones: ciclo cerrado. Vuelves al 50 %
           de tu 1RM de banca para empezar el siguiente.`,
       }[bplan.phase];
       hints += `<p class="hint"><b>${esc(S.BILBO_PHASE_LABEL[bplan.phase][0].toUpperCase()
